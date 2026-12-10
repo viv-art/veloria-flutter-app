@@ -15,6 +15,8 @@ RUN curl -fL https://storage.googleapis.com/flutter_infra_release/releases/stabl
 
 ENV PATH="/opt/flutter/bin:${PATH}"
 
+RUN git config --global --add safe.directory /opt/flutter
+
 WORKDIR /app
 
 COPY . .
