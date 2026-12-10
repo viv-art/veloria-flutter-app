@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "225003997409",
+    "project_id": "veloria-38913",
+    "storage_bucket": "veloria-38913.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:225003997409:android:653800f481593747708fa0",
+        "android_client_info": {
+          "package_name": "com.example.mia"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyApKAb7Cc4jMgTNONdW3mflkAwu33LiwNo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

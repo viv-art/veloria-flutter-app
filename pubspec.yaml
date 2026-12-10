@@ -1,0 +1,69 @@
+name: mia
+description: "A new Flutter project."
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # Add all these packages below:
+  get: ^4.7.2
+  get_storage: ^2.1.1
+  url_launcher: ^6.3.1
+  intl: ^0.20.2
+  http: ^1.2.0
+  logger: ^2.4.0
+  firebase_core: 4.15.2
+  firebase_auth: 6.7.1
+  cloud_firestore: 6.10.2
+  image_picker: ^1.2.4
+  flutter_localizations:
+    sdk: flutter
+  firebase_storage: ^13.6.1
+  http_parser: ^4.1.2
+  hugeicons: ^4.4.0
+  phosphoricons_flutter: ^1.1.1
+  image_background_remover: ^2.0.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_native_splash: ^2.4.4 # Make sure this package is included
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  # ==========================================
+  # ASSETS SECTION (Crucial for the logo)
+  # ==========================================
+  assets:
+    - assets/logo/logo1-removebg-preview.png
+    - assets/images/on_boarding_images/onboarding1.jpeg
+    - assets/images/on_boarding_images/onboarding1-removebg-preview.png
+# ==========================================
+# SPLASH SCREEN CONFIGURATION
+# ==========================================
+
+flutter_native_splash:
+  color: "#EAF2DF"
+  color_dark: "#EAF2DF"
+
+  android_12:
+    color: "#EAF2DF"
+
+#flutter_native_splash:
+#  color: "#143601"
+#  image: assets/logo/logo1-removebg-preview.png
+#
+#  android_12:
+#    color: "#143601"
+#    image: assets/logo/logo1-removebg-preview.png
+#
+#  web: false
