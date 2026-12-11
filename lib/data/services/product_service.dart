@@ -24,8 +24,8 @@ class ProductService {
   }
 
   static Map<String, dynamic> _decodeResponse(
-      http.Response response,
-      ) {
+    http.Response response,
+  ) {
     final decoded = jsonDecode(response.body);
 
     if (decoded is! Map<String, dynamic>) {
@@ -55,8 +55,8 @@ class ProductService {
 
   // POST: Add a product
   static Future<Map<String, dynamic>> addProduct(
-      Map<String, dynamic> product,
-      ) async {
+    Map<String, dynamic> product,
+  ) async {
     final response = await http.post(
       Uri.parse('$baseUrl/products'),
       headers: await _getHeaders(),
@@ -76,9 +76,9 @@ class ProductService {
 
   // PUT: Update a product
   static Future<Map<String, dynamic>> updateProduct(
-      String id,
-      Map<String, dynamic> product,
-      ) async {
+    String id,
+    Map<String, dynamic> product,
+  ) async {
     final response = await http.put(
       Uri.parse('$baseUrl/products/$id'),
       headers: await _getHeaders(),
@@ -114,8 +114,8 @@ class ProductService {
 
   // POST: Upload product images
   static Future<List<String>> uploadProductImages(
-      List<XFile> images,
-      ) async {
+    List<XFile> images,
+  ) async {
     if (images.isEmpty) return [];
 
     final headers = await _getHeaders();
@@ -152,8 +152,7 @@ class ProductService {
 
   // Convert relative image paths into complete URLs
   static String getImageUrl(String imagePath) {
-    if (imagePath.startsWith('http://') ||
-        imagePath.startsWith('https://')) {
+    if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
       return imagePath;
     }
 
@@ -178,9 +177,9 @@ class ProductService {
       return products
           .map(
             (product) => ShopProduct.fromJson(
-          Map<String, dynamic>.from(product),
-        ),
-      )
+              Map<String, dynamic>.from(product),
+            ),
+          )
           .toList();
     }
 

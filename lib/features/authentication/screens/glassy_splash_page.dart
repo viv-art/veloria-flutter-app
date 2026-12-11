@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'onboarding.dart';
+import '../../../web_background.dart';
 
 class GlassySplashPage extends StatefulWidget {
   const GlassySplashPage({super.key});
@@ -14,12 +15,15 @@ class _GlassySplashPageState extends State<GlassySplashPage>
   Timer? _splashTimer;
 
   late AnimationController _shakeController;
-
   late Animation<double> _shakeAnimation;
 
   @override
   void initState() {
     super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      setWebBackgroundColor('#EAF2DF');
+    });
 
     _shakeController = AnimationController(
       vsync: this,
@@ -113,9 +117,7 @@ class _GlassySplashPageState extends State<GlassySplashPage>
             'Clothes',
             fontSize: 55,
           ),
-
           const SizedBox(height: 2),
-
           _buildGlassText(
             'Hub',
             fontSize: 45,
@@ -131,7 +133,6 @@ class _GlassySplashPageState extends State<GlassySplashPage>
   }) {
     return Stack(
       children: [
-        // Deep dimensional shadow
         Transform.translate(
           offset: const Offset(2, 5),
           child: Text(
@@ -144,8 +145,6 @@ class _GlassySplashPageState extends State<GlassySplashPage>
             ),
           ),
         ),
-
-        // Glossy champagne glass lettering
         ShaderMask(
           shaderCallback: (bounds) {
             return const LinearGradient(

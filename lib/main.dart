@@ -7,6 +7,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'features/authentication/screens/glassy_splash_page.dart';
 import 'firebase_options.dart';
 import 'localization/app_translations.dart';
+import 'web_background.dart';
 
 // Existing Veloria colours retained for compatibility
 const Color veloriaDeepGreen = Color(0xFF143601);
@@ -31,7 +32,6 @@ class ThemeController extends GetxController {
     loadTheme();
   }
 
-  // LOAD SAVED THEME
   void loadTheme() {
     final savedMode = storage.read<String>('themeMode');
 
@@ -40,20 +40,16 @@ class ThemeController extends GetxController {
         case 'light':
           themeMode.value = ThemeMode.light;
           break;
-
         case 'dark':
           themeMode.value = ThemeMode.dark;
           break;
-
         case 'system':
           themeMode.value = ThemeMode.system;
           break;
-
         default:
           themeMode.value = ThemeMode.system;
       }
     } else {
-      // Support users who previously saved the old boolean preference.
       final oldPreference = storage.read<bool>('isDarkMode');
 
       if (oldPreference != null) {
@@ -62,9 +58,10 @@ class ThemeController extends GetxController {
         themeMode.value = ThemeMode.system;
       }
     }
+
+    _updateWebBackground();
   }
 
-  // CHANGE THEME
   Future<void> changeTheme(ThemeMode mode) async {
     themeMode.value = mode;
 
@@ -74,17 +71,25 @@ class ThemeController extends GetxController {
       case ThemeMode.light:
         savedMode = 'light';
         break;
-
       case ThemeMode.dark:
         savedMode = 'dark';
         break;
-
       case ThemeMode.system:
         savedMode = 'system';
         break;
     }
 
     await storage.write('themeMode', savedMode);
+    _updateWebBackground();
+  }
+
+  void _updateWebBackground() {
+    final isDark = themeMode.value == ThemeMode.dark ||
+        (themeMode.value == ThemeMode.system &&
+            WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+                Brightness.dark);
+
+    setWebBackgroundColor(isDark ? '#000000' : '#FFFFFF');
   }
 }
 
@@ -139,9 +144,7 @@ final ThemeData veloriaLightTheme = ThemeData(
     bodyMedium: TextStyle(color: Colors.black),
     bodySmall: TextStyle(color: Colors.black),
   ),
-  iconTheme: const IconThemeData(
-    color: Colors.black,
-  ),
+  iconTheme: const IconThemeData(color: Colors.black),
 );
 
 // =====================================================
@@ -177,9 +180,7 @@ final ThemeData veloriaDarkTheme = ThemeData(
     bodyMedium: TextStyle(color: Colors.white),
     bodySmall: TextStyle(color: Colors.white),
   ),
-  iconTheme: const IconThemeData(
-    color: Colors.white,
-  ),
+  iconTheme: const IconThemeData(color: Colors.white),
 );
 
 // =====================================================
@@ -213,30 +214,19 @@ class MyApp extends StatelessWidget {
     return Obx(
       () => GetMaterialApp(
         title: 'Veloria Fashion World',
-
         debugShowCheckedModeBanner: false,
-
         translations: AppTranslations(),
-
         locale: initialLocale,
-
         fallbackLocale: const Locale('en'),
-
-        // AUTOMATIC AND MANUAL THEME SUPPORT
         themeMode: ThemeController.to.themeMode.value,
-
         theme: veloriaLightTheme,
-
         darkTheme: veloriaDarkTheme,
-
         supportedLocales: supportedLocales,
-
         localizationsDelegates: const [
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-
         home: const GlassySplashPage(),
       ),
     );

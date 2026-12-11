@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mia/features/authentication/screens/login/login_screen.dart';
+import '../../../web_background.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
@@ -9,17 +10,21 @@ class OnboardingScreen extends StatelessWidget {
   static const Color _deepGreen = Color(0xFF0A2204);
   static const Color _midGreen = Color(0xFF071703);
   static const Color _richBlack = Color(0xFF040704);
+
   static const String _heroImagePath =
       'assets/images/on_boarding_images/onboarding1-removebg-preview.png';
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      setWebBackgroundColor('#040704');
+    });
+
     return Scaffold(
       backgroundColor: _richBlack,
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Base Green-to-Black Gradient Background
           Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
@@ -34,8 +39,6 @@ class OnboardingScreen extends StatelessWidget {
               ),
             ),
           ),
-
-          // Background Image
           Transform.translate(
             offset: const Offset(0, -80),
             child: Image.asset(
@@ -43,8 +46,6 @@ class OnboardingScreen extends StatelessWidget {
               fit: BoxFit.cover,
             ),
           ),
-
-          // Two-Tone Green & Black Gradient Overlay
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -59,8 +60,6 @@ class OnboardingScreen extends StatelessWidget {
               ),
             ),
           ),
-
-          // Foreground Content
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(
@@ -92,9 +91,7 @@ class OnboardingScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-
                   const SizedBox(height: 16),
-
                   const Text(
                     'VELORIA\nFashion World',
                     style: TextStyle(
@@ -105,9 +102,7 @@ class OnboardingScreen extends StatelessWidget {
                       letterSpacing: -0.5,
                     ),
                   ),
-
                   const SizedBox(height: 12),
-
                   Text(
                     'Explore bold outfits, redefine yourself, create timeless memories with fashion.',
                     style: TextStyle(
@@ -116,10 +111,7 @@ class OnboardingScreen extends StatelessWidget {
                       height: 1.4,
                     ),
                   ),
-
                   const SizedBox(height: 32),
-
-                  // Glassmorphic Get Started Button
                   SizedBox(
                     width: double.infinity,
                     height: 56,
