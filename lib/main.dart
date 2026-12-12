@@ -7,7 +7,7 @@ import 'features/authentication/screens/onboarding.dart';
 // import 'features/authentication/screens/glassy_splash_page.dart';
 import 'firebase_options.dart';
 import 'localization/app_translations.dart';
-import 'web_background.dart';
+import 'browser_color.dart';
 
 // Existing Veloria colours retained for compatibility
 const Color veloriaDeepGreen = Color(0xFF143601);
@@ -58,8 +58,6 @@ class ThemeController extends GetxController {
         themeMode.value = ThemeMode.system;
       }
     }
-
-    _updateWebBackground();
   }
 
   Future<void> changeTheme(ThemeMode mode) async {
@@ -80,16 +78,6 @@ class ThemeController extends GetxController {
     }
 
     await storage.write('themeMode', savedMode);
-    _updateWebBackground();
-  }
-
-  void _updateWebBackground() {
-    final isDark = themeMode.value == ThemeMode.dark ||
-        (themeMode.value == ThemeMode.system &&
-            WidgetsBinding.instance.platformDispatcher.platformBrightness ==
-                Brightness.dark);
-
-    setWebBackgroundColor(isDark ? '#000000' : '#FFFFFF');
   }
 }
 
@@ -227,6 +215,10 @@ class MyApp extends StatelessWidget {
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
+        builder: (context, child) {
+          setBrowserColor(Theme.of(context).scaffoldBackgroundColor);
+          return child!;
+        },
         home: const OnboardingScreen(),
       ),
     );

@@ -30,6 +30,7 @@ dependencies:
   hugeicons: ^4.4.0
   phosphoricons_flutter: ^1.1.1
   image_background_remover: ^2.0.1
+  web: ^1.1.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

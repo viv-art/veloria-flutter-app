@@ -2,7 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mia/features/authentication/screens/login/login_screen.dart';
-import '../../../web_background.dart';
+import '../../../browser_color.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
@@ -17,7 +17,7 @@ class OnboardingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      setWebBackgroundColor('#040704');
+      setBrowserColor(_richBlack);
     });
 
     return Scaffold(
