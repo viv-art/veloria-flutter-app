@@ -8,6 +8,7 @@ import 'features/authentication/screens/onboarding.dart';
 import 'firebase_options.dart';
 import 'localization/app_translations.dart';
 import 'browser_color.dart';
+import 'browser_color_observer.dart';
 
 // Existing Veloria colours retained for compatibility
 const Color veloriaDeepGreen = Color(0xFF143601);
@@ -219,6 +220,7 @@ class MyApp extends StatelessWidget {
           setBrowserColor(Theme.of(context).scaffoldBackgroundColor);
           return child!;
         },
+        navigatorObservers: [BrowserColorObserver()],
         home: const OnboardingScreen(),
       ),
     );
