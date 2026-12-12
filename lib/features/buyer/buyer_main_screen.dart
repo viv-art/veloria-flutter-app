@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mia/web_background.dart';
+
 import 'buyer_store_discovery_screen.dart';
 import 'buyer_home_screen.dart';
 import 'buyer_profile_screen.dart';
@@ -17,6 +19,19 @@ class _BuyerMainScreenState extends State<BuyerMainScreen> {
   int _currentIndex = 0;
 
   String? _selectedCategory;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        setWebBackgroundColor(isDark ? '#000000' : '#FFFFFF');
+      }
+    });
+  }
 
   List<Widget> get _screens => [
         BuyerHomeScreen(
@@ -48,8 +63,10 @@ class _BuyerMainScreenState extends State<BuyerMainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: const Color(0xFF121212),
+      backgroundColor: isDark ? Colors.black : Colors.white,
       body: Stack(
         children: [
           Positioned.fill(
@@ -92,8 +109,7 @@ class BuyerPlaceholderScreen extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor:
-          isDark ? const Color(0xFF121212) : const Color(0xFFF4F4F6),
+      backgroundColor: isDark ? Colors.black : Colors.white,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-
-import 'features/authentication/screens/glassy_splash_page.dart';
+import 'features/authentication/screens/onboarding.dart';
+// import 'features/authentication/screens/glassy_splash_page.dart';
 import 'firebase_options.dart';
 import 'localization/app_translations.dart';
 import 'web_background.dart';
@@ -227,7 +227,7 @@ class MyApp extends StatelessWidget {
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-        home: const GlassySplashPage(),
+        home: const OnboardingScreen(),
       ),
     );
   }
