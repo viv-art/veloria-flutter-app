@@ -26,7 +26,23 @@ class _BuyerMainScreenState extends State<BuyerMainScreen> {
     setBrowserColor(color);
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _updateBrowserColor();
+  }
+
   String? _selectedCategory;
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        _updateBrowserColor();
+      }
+    });
+  }
 
   List<Widget> get _screens => [
         BuyerHomeScreen(
