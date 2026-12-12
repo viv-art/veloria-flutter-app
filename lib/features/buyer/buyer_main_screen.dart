@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:mia/web_background.dart';
-
 import 'buyer_store_discovery_screen.dart';
 import 'buyer_home_screen.dart';
 import 'buyer_profile_screen.dart';
 import 'buyer_search_screen.dart';
 import 'buyer_product_screen.dart';
 import 'widgets/buyer_bottom_nav.dart';
+import 'package:mia/browser_color.dart';
 
 class BuyerMainScreen extends StatefulWidget {
   const BuyerMainScreen({super.key});
@@ -17,21 +16,17 @@ class BuyerMainScreen extends StatefulWidget {
 
 class _BuyerMainScreenState extends State<BuyerMainScreen> {
   int _currentIndex = 0;
-
-  String? _selectedCategory;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-
+  void _updateBrowserColor() {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        setWebBackgroundColor(isDark ? '#000000' : '#FFFFFF');
-      }
-    });
+    final color = _currentIndex == 0
+        ? (isDark ? const Color(0xFF121212) : const Color(0xFFF4F4F6))
+        : (isDark ? Colors.black : Colors.white);
+
+    setBrowserColor(color);
   }
+
+  String? _selectedCategory;
 
   List<Widget> get _screens => [
         BuyerHomeScreen(
@@ -52,12 +47,20 @@ class _BuyerMainScreenState extends State<BuyerMainScreen> {
     setState(() {
       _currentIndex = 4;
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _updateBrowserColor();
+    });
   }
 
   void _openCategory(String category) {
     setState(() {
       _selectedCategory = category;
       _currentIndex = 2;
+    });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _updateBrowserColor();
     });
   }
 
@@ -84,6 +87,12 @@ class _BuyerMainScreenState extends State<BuyerMainScreen> {
               onItemSelected: (index) {
                 setState(() {
                   _currentIndex = index;
+                });
+
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) {
+                    _updateBrowserColor();
+                  }
                 });
               },
             ),
